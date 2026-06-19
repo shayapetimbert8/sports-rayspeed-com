@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shayapetimbert8.github.io/sports-rayspeed-com/sitemap.xml

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雷速 · 运动即时数据专题</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+      color: #1e1e1e;
+      background: #f7f8fa;
+    }
+
+    /* 深色头图 — 杂志横幅 */
+    .hero {
+      background: linear-gradient(145deg, #0c1a2b 0%, #1b2f44 100%);
+      color: #f0f3f5;
+      padding: 4.5rem 2rem 3.8rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 25% 60%, rgba(0, 180, 255, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 350;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 span {
+      font-weight: 550;
+      color: #7fcfff;
+    }
+    .hero .sub {
+      font-size: 1.05rem;
+      color: #b6cdde;
+      max-width: 640px;
+      margin: 0.8rem auto 0;
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 1rem;
+    }
+
+    /* 主内容区 — 浅色正文 */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem 4rem;
+    }
+
+    .intro-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2.4rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2.2rem 2.4rem;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: box-shadow 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 8px 28px rgba(0, 30, 60, 0.06);
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 540;
+      color: #152b3c;
+      border-left: 4px solid #2f7db3;
+      padding-left: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: #2c3e4f;
+      margin-bottom: 1rem;
+      max-width: 72ch;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-link {
+      color: #1b6b9e;
+      text-decoration: none;
+      font-weight: 510;
+      border-bottom: 1px solid transparent;
+      transition: border-bottom 0.2s, color 0.2s;
+    }
+    .highlight-link:hover {
+      color: #0f4a70;
+      border-bottom-color: #0f4a70;
+    }
+
+    /* 强调色用于链接 */
+    a {
+      color: #1b6b9e;
+    }
+    a:visited {
+      color: #1b5a80;
+    }
+
+    .meta-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0 0.4rem;
+    }
+    .meta-list li {
+      background: #f1f4f8;
+      border-radius: 60px;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.9rem;
+      color: #1e3a4c;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .faq-mini {
+      background: #f9fbfd;
+      border-radius: 20px;
+      padding: 1.6rem 2rem;
+      margin-top: 1.8rem;
+      border: 1px solid #e6ecf0;
+    }
+    .faq-mini details {
+      margin-bottom: 0.8rem;
+    }
+    .faq-mini summary {
+      font-weight: 540;
+      cursor: pointer;
+      color: #15394e;
+      padding: 0.3rem 0;
+    }
+    .faq-mini summary::-webkit-details-marker {
+      color: #2f7db3;
+    }
+    .faq-mini p {
+      margin: 0.5rem 0 0.2rem 1.2rem;
+      font-size: 0.95rem;
+      color: #314a5b;
+    }
+
+    /* 页尾 */
+    .footer-note {
+      margin-top: 3.6rem;
+      text-align: center;
+      border-top: 1px solid #dae0e5;
+      padding-top: 2rem;
+      font-size: 0.95rem;
+      color: #5f7180;
+    }
+    .footer-note a {
+      color: #1b6b9e;
+    }
+    .footer-note .sep {
+      margin: 0 10px;
+      color: #bcc6cf;
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero {
+        padding: 3rem 1.2rem 2.6rem;
+      }
+      .container {
+        padding: 2rem 1rem 3rem;
+      }
+      .card {
+        padding: 1.6rem 1.4rem;
+      }
+      .meta-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 首页横幅 -->
+  <header class="hero">
+    <h1>数据 · 视野 · <span>雷速</span></h1>
+    <p class="sub">运动实时信息聚合 · 即时比分与赛事脉络<br>简洁、准确、覆盖主流及新兴项目</p>
+  </header>
+
+  <!-- 三段自然介绍 + 补充模块 -->
+  <main class="container">
+    <div class="intro-block">
+
+      <!-- 第一段：背景说明 -->
+      <section class="card">
+        <h2>实时数据场的起源</h2>
+        <p>
+          竞技运动的数据密度在过去十年经历了指数级增长。从顶级联赛到青训对抗，每一秒的动态都蕴含着战术信号与决策依据。<strong>雷速</strong> 正是在这种背景下应运而生——它并非传统意义上的新闻门户，而是一个专注于运动事件流与即时统计的轻量级平台。
+        </p>
+        <p>
+          平台将离散的赛事信号（比分、时间线、阵容变动）整合为可读性极高的信息流，帮助关注者快速建立对比赛进程的全局认知。无论是足球、篮球、网球还是电竞项目，结构化数据是理解现代运动的最小单元。
+        </p>
+      </section>
+
+      <!-- 第二段：信息特点 + 场景 -->
+      <section class="card">
+        <h2>信息效率与场景适配</h2>
+        <p>
+          对于经常在多场比赛之间切换的观察者，每分钟的信息更新都可能影响判断。<a href="https://sports-rayspeed.com" class="highlight-link">雷速</a> 通过精简界面与分级信息呈现，降低了多任务跟踪时的认知负荷。赛事卡片、实时进度条、关键事件标记——这些设计并非为了装饰，而是为了在有限视野内传递更高密度的比赛实况。
+        </p>
+        <p>
+          典型使用场景包括：多屏观赛时的辅助数据面板、赛前阵容分析、以及赛后快速复盘。平台不制造观点，而是呈现原始事件流，由使用者自行提炼洞察。
+        </p>
+        <ul class="meta-list">
+          <li>⚡ 实时比分 &amp; 时间线</li>
+          <li>📋 阵容 &amp; 换人追踪</li>
+          <li>📊 基础统计对比</li>
+          <li>🎯 多项目覆盖</li>
+        </ul>
+      </section>
+
+      <!-- 第三段：结构视角 + FAQ 摘要 -->
+      <section class="card">
+        <h2>为什么关注信息架构</h2>
+        <p>
+          运动数据平台的价值不取决于数据量本身，而取决于数据被组织和呈现的方式。好的信息架构应当让使用者在一瞥之间完成状态评估——比分是否变化、危险进攻是否持续、关键球员是否在场。<strong>雷速</strong> 在这一点上采用了「事件优先」的排序逻辑，将最新、最具转折意义的动态置于视觉高点。
+        </p>
+        <p>
+          同时，延迟与准确性是运动数据的两条生命线。平台在技术层面通过多源聚合与校验机制，力求在秒级窗口内传递可靠更新。对于需要快速做出判断的进阶用户而言，数据的可信度比华丽的图表更为重要。
+        </p>
+
+        <!-- FAQ 摘要，保持内容密度 -->
+        <div class="faq-mini">
+          <details>
+            <summary>雷速 覆盖哪些运动项目？</summary>
+            <p>目前主要覆盖足球、篮球、网球、美式足球、电竞（主流项目）以及部分综合赛事。项目列表随赛季动态调整。</p>
+          </details>
+          <details>
+            <summary>数据更新频率如何？</summary>
+            <p>核心赛事数据更新间隔通常在 10–30 秒内，关键事件（进球、罚球、局分）为实时推送。具体延迟受信号源与网络环境影响。</p>
+          </details>
+          <details>
+            <summary>是否需要注册才能使用？</summary>
+            <p>基础赛事浏览与比分查看无需注册。部分个性化功能（如关注列表、通知）可能需要简单的账号设置。</p>
+          </details>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 页尾访问提示（自然句子） -->
+    <footer class="footer-note">
+      <p>若你正在寻找轻量、结构化的运动即时数据，可以了解 <a href="https://sports-rayspeed.com">雷速</a> 的信息呈现方式。<span class="sep">·</span> 本站非官方自媒体，仅为技术介绍。</p>
+      <p style="margin-top: 0.6rem; font-size: 0.85rem; color: #859aa8;">© 2025 · 专题页面 · 数据驱动视角</p>
+    </footer>
+  </main>
+</body>
+</html>
